@@ -10,7 +10,7 @@ pnpm dev
 Sin configurar nada arranca con partidos inventados, avisando de ello, y guarda el diario en el navegador.
 
 ## Ponerla en marcha
-Copia `.env.example` a `.env.local` (o ponlo en Vercel) y rellena por fases. Cada una funciona sin la siguiente.
+Para publicarla en Amazon, sigue [docs/AMAZON.md](docs/AMAZON.md). En tu ordenador, copia `.env.example` a `.env.local`. Rellena por fases. Cada una funciona sin la siguiente.
 
 1. **Cuotas reales.** Clave de [The Odds API](https://the-odds-api.com) en `ODDS_API_KEY`. Cupos en [docs/DATOS.md](docs/DATOS.md).
 2. **Cuentas.** Proyecto nuevo en Supabase, ejecuta `supabase/migrations/0001_inicial.sql` y rellena las tres claves. En Authentication, URL Configuration, añade `https://tu-dominio/auth/callback`.

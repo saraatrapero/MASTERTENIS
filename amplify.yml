@@ -1,0 +1,20 @@
+# AWS Amplify Hosting. Si tu consola pide los datos en un formulario, están en docs/AMAZON.md.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm install -g pnpm@10.28.0
+        - pnpm install --frozen-lockfile
+    build:
+      commands:
+        # El servidor lee aquí las claves que pongas en la consola. El archivo no se sube al repo ni es público.
+        - env | grep -E '^(ODDS_|VERIFIED_BOOKS|CRON_SECRET|DISCOVER_HOURS|OWNER_EMAILS|SUPABASE_|STRIPE_|NEXT_PUBLIC_)[A-Z_]*=' > .env.production || true
+        - pnpm build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
