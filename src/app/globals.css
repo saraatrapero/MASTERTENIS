@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-court: #1f4f96;
+  --color-court-deep: #163a70;
+  --color-outer: #2f7d5b;
+  --color-ball: #dcea4a;
+  --color-ink: #12233d;
+  --color-soft: #52627a;
+  --color-line: #d3dbe6;
+  --color-air: #f3f6fa;
+  --color-loss: #b3312c;
+}
+
+@layer base {
+  html { background: var(--color-air); color: var(--color-ink); font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); line-height: 1.5; }
+  h1, h2 { font-stretch: 88%; font-weight: 750; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 7vw, 3.5rem); }
+  h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); }
+  h3 { font-weight: 650; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+  input, select { font-size: 16px; }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 4px; font-weight: 650; background: var(--color-court); color: #fff; cursor: pointer; }
+  .btn:hover { background: var(--color-court-deep); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-line { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+  .btn-line:hover { background: rgb(18 35 61 / .06); }
+  .btn-ball { background: var(--color-ball); color: var(--color-ink); }
+  .btn-ball:hover { background: #cbd93a; }
+  .field { display: grid; gap: 4px; font-size: .9rem; color: var(--color-soft); }
+  .field input, .field select { min-height: 44px; width: 100%; padding: 0 12px; background: #fff; color: var(--color-ink); border: 1.5px solid #8b99ad; border-radius: 4px; }
+  .prose > * + * { margin-top: 1rem; }
+  .prose h2 { margin-top: 2.25rem; }
+  .prose a { text-decoration: underline; text-underline-offset: 3px; }
+  .prose ul { list-style: disc; padding-left: 1.2rem; }
+}
