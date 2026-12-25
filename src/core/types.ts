@@ -11,6 +11,7 @@ export interface Quote {
 
 export interface Match {
   id: string
+  sportKey?: string
   tour: Tour
   tournament: string
   start: string

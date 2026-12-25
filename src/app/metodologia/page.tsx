@@ -21,7 +21,7 @@ export default function Page() {
         <li>El precio justo es una estimación del mercado, no la verdad.</li>
         <li>Las cuotas tienen retraso. Cuando llegues, puede que ya no estén.</li>
         <li>Las casas pueden limitar a quien suele coger las mejores cuotas.</li>
-        <li>Todavía no hay un historial público que demuestre que seguir estos avisos dé dinero.</li>
+        <li>Si seguir los avisos da dinero. Se mide con apuestas simuladas en la sección Pruebas.</li>
       </ul>
       <h2>Modelo propio</h2>
       <p>Hay un modelo Elo que está apagado por defecto. Solo se enciende si mejora al mercado en partidos que no había visto.</p>

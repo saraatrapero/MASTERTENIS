@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { AGENTS, COLLECTOR } from "@/agents/pipeline"
+import { AGENTS, COLLECTOR, EVALUATOR } from "@/agents/pipeline"
 import { when } from "@/core/format"
 import { currentView } from "@/server/view"
 
@@ -11,7 +11,7 @@ const COLOR = { ok: "bg-outer text-white", aviso: "bg-ball text-ink", bloqueo: "
 
 export default async function Page() {
   const v = await currentView()
-  const roles = Object.fromEntries([COLLECTOR, ...AGENTS].map((a) => [a.id, a.role]))
+  const roles = Object.fromEntries([COLLECTOR, ...AGENTS, EVALUATOR].map((a) => [a.id, a.role]))
   return (
     <>
       <h1 className="!text-3xl">Agentes</h1>

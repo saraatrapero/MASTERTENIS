@@ -4,7 +4,7 @@ import { margin } from "@/core/odds"
 import type { Side, Signal } from "@/core/types"
 import { NetLine } from "./net-line"
 
-export function MatchPanel({ m, signal, reference }: { m: AnalyzedMatch; signal?: Signal; reference: string }) {
+export function MatchPanel({ m, signal, reference, proven }: { m: AnalyzedMatch; signal?: Signal; reference: string; proven: boolean }) {
   const side = (s: Side) => {
     // La casa de referencia fija el precio justo; no compite por la mejor cuota.
     const prices = m.quotes.filter((q) => q.book !== reference).map((q) => ({ title: q.title, odds: q[s] }))
@@ -27,7 +27,7 @@ export function MatchPanel({ m, signal, reference }: { m: AnalyzedMatch; signal?
       {signal && (
         <p className="bg-ball px-4 py-3 text-sm text-ink">
           <strong>{signal.player} a {num(signal.odds)} en {signal.title}</strong> paga un {pct(signal.ev)} más de lo justo según el mercado
-          {signal.netOdds !== signal.odds && " (descontada la comisión)"}. Como mucho, {pct(signal.stake)} de tu banca. Comprueba la cuota antes: cambia rápido.
+          {signal.netOdds !== signal.odds && " (descontada la comisión)"}. {proven ? <>Como mucho, {pct(signal.stake)} de tu banca. Comprueba la cuota antes: cambia rápido.</> : <>Aviso en pruebas: no está demostrado que gane. <a className="underline" href="/app/pruebas">Ver las pruebas</a></>}
         </p>
       )}
       {m.quotes.length > 0 && (

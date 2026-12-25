@@ -12,7 +12,12 @@ export const env = {
   stripeKey: v("STRIPE_SECRET_KEY"),
   webhookSecret: v("STRIPE_WEBHOOK_SECRET"),
   priceId: v("STRIPE_PRICE_ID"),
+  cronSecret: v("CRON_SECRET"),
+  creditCap: Math.max(1, Number(v("ODDS_MONTHLY_CREDITS")) || 480),
+  discoverHours: Math.max(1, Number(v("DISCOVER_HOURS")) || 12),
+  owners: (v("OWNER_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean),
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000").replace(/\/$/, ""),
 }
 export const authReady = !!(env.supabaseUrl && env.supabaseAnon)
 export const billingReady = !!(authReady && env.serviceRole && env.stripeKey && env.webhookSecret && env.priceId)
+export const paperReady = !!(env.supabaseUrl && env.serviceRole && env.oddsKey && env.cronSecret)

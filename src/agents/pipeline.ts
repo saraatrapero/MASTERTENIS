@@ -117,6 +117,8 @@ const value: Agent = {
       const options: Signal[] = []
       for (const q of m.quotes) {
         if (q.book === c.cfg.reference) continue
+        // Con lista de casas comprobadas, solo se avisa de esas: una cuota donde no puedes apostar no sirve.
+        if (c.cfg.verifiedBooks.length && !c.cfg.verifiedBooks.includes(q.book)) continue
         const prob = probFor(m, q.book, c)
         if (!prob) continue
         for (const side of ["home", "away"] as const) {
@@ -184,6 +186,7 @@ const compliance: Agent = {
 }
 
 export const COLLECTOR = { id: "recolector", name: "Recolector", role: "Descarga las cuotas de los torneos ATP y WTA en juego." }
+export const EVALUATOR = { id: "evaluador", name: "Evaluador", role: "Mide los avisos con apuestas simuladas y apaga los grupos que pierden." }
 export const AGENTS: Agent[] = [guardian, market, model, value, risk, auditor, compliance]
 
 /**

@@ -6,7 +6,7 @@ import { MatchPanel } from "./match-panel"
 
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 
-export function MatchList({ view, reference }: { view: View; reference: string }) {
+export function MatchList({ view, reference, proven }: { view: View; reference: string; proven: boolean }) {
   const [tour, setTour] = useState("todos")
   const [q, setQ] = useState("")
   const [only, setOnly] = useState(false)
@@ -24,7 +24,7 @@ export function MatchList({ view, reference }: { view: View; reference: string }
         <label className="col-span-2 flex min-h-11 items-center gap-2 sm:col-span-1"><input type="checkbox" className="size-5" checked={only} onChange={(e) => setOnly(e.target.checked)} />Solo por encima de lo justo</label>
       </div>
       <div className="mt-5 grid gap-4">
-        {open.map((m) => <MatchPanel key={m.id} m={m} signal={signalOf(m.id)} reference={reference} />)}
+        {open.map((m) => <MatchPanel key={m.id} m={m} signal={signalOf(m.id)} reference={reference} proven={proven} />)}
         {!open.length && !locked.length && <p className="py-8 text-soft">Ningún partido coincide. Quita algún filtro o vuelve más tarde: la mayoría de los días no hay cuotas que merezcan la pena.</p>}
       </div>
       {locked.length > 0 && (
